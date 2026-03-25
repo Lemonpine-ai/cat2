@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FFF8E1" />
+    <title>다보냥 — 오늘 냥이의 하루 편지</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+
+    <!-- 스플래시 -->
+    <div id="splashScreen" class="splash">
+      <div class="splash-paws" aria-hidden="true">
+        <span>🐾</span><span>🐾</span><span>🐾</span>
+      </div>
+      <div class="splash-inner">
+        <div class="splash-cat" aria-hidden="true">🐱</div>
+        <div class="splash-logo-wrap">
+          <img src="./wangnyang-logo.png" alt="왔냥" class="splash-logo" />
+        </div>
+        <h1 class="splash-title">다보냥</h1>
+        <p class="splash-tagline">[ 다 보니까 다 아니까 ]</p>
+        <p class="splash-desc">우리 냥이가 오늘 하루 어떻게 지냈는지<br />매일 편지로 알려드려요 🐾</p>
+        <button id="splashStartBtn" class="btn btn-splash">냥이 편지 받기</button>
+        <button id="splashSkipBtn" class="btn-skip">건너뛰기</button>
+        <div class="splash-badges">
+          <span class="splash-badge">🔒 기기 내 분석</span>
+          <span class="splash-badge">🛡 프라이버시 보호</span>
+          <span class="splash-badge">🤖 AI 번역</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 앱 본체 -->
+    <div id="appShell" class="app hidden">
+
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="header-brand">
+            <img src="./wangnyang-logo.png" alt="왔냥" class="header-logo" />
+            <div>
+              <h1 class="header-title">다보냥</h1>
+              <p class="header-sub">[ 다 보니까 다 아니까 ]</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <span id="sessionChip" class="session-chip"></span>
+            <button id="loginBtn" class="btn btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-right:5px;vertical-align:-1px"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              로그인
+            </button>
+            <button id="logoutBtn" class="btn btn-ghost btn-sm hidden">로그아웃</button>
+          </div>
+        </div>
+        <div class="header-wave" aria-hidden="true"></div>
+      </header>
+
+      <!-- 탭 네비게이션 -->
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-item active" id="tabLetter"    data-tab="letter"    role="tab" aria-selected="true">
+          <span class="tab-icon">📮</span><span>하루 편지</span>
+        </button>
+        <button class="tab-item" id="tabCommunity" data-tab="community" role="tab" aria-selected="false">
+          <span class="tab-icon">🐾</span><span>커뮤니티</span>
+        </button>
+        <button class="tab-item" id="tabHealth"    data-tab="health"    role="tab" aria-selected="false">
+          <span class="tab-icon">🩺</span><span>건강</span>
+        </button>
+        <button class="tab-item" id="tabAccount"   data-tab="account"   role="tab" aria-selected="false">
+          <span class="tab-icon">👤</span><span>계정</span>
+        </button>
+      </nav>
+
+      <div class="content-wrap">
+
+        <!-- ── 하루 편지 탭 ── -->
+        <section class="tab-panel" id="panelLetter" data-panel="letter">
+
+          <!-- 편지 헤더 카드 -->
+          <div class="letter-header-card">
+            <p class="letter-caption">[ 다 보니까 다 아니까 ]</p>
+            <h2 class="letter-title" id="letterTitle">오늘 냥이의 하루 편지</h2>
+            <div class="cat-avatar-wrap" aria-hidden="true">
+              <div class="cat-avatar-circle">
+                <span class="cat-avatar-emoji" id="catAvatarEmoji">🐱</span>
+              </div>
+              <div class="cat-sparkles">
+                <span>✨</span><span>✨</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 기분 & Affection Score -->
+          <div class="mood-card">
+            <div class="mood-row">
+              <span class="mood-label">오늘의 기분</span>
+              <span class="mood-value" id="catMoodText">기분 좋음 😊</span>
+            </div>
+            <div class="affection-row">
+              <span class="affection-label">Affection Score</span>
+              <div class="affection-hearts" id="affectionHearts">
+                <span class="heart heart-filled">🩷</span>
+                <span class="heart heart-filled">🩷</span>
+                <span class="heart heart-filled">🩷</span>
+                <span class="heart heart-filled">🩷</span>
+                <span class="heart heart-empty">🤍</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 행동 도넛 차트 -->
+          <div class="chart-card">
+            <p class="chart-title">[ 다 보니까 ] 탈봄탕 분석</p>
+            <div class="donut-wrap">
+              <div class="donut" id="activityDonut" aria-label="행동 분석 차트">
+                <div class="donut-hole">
+                  <span class="donut-center-label">[ 다 보니까 ]<br/>탈봄탕 분석</span>
+                </div>
+              </div>
+              <ul class="donut-legend" id="donutLegend">
+                <li><span class="legend-dot" style="background:#FFD93D"></span>Sleeping <strong>55%</strong></li>
+                <li><span class="legend-dot" style="background:#6BCB77"></span>Playing <strong>25%</strong></li>
+                <li><span class="legend-dot" style="background:#4D96FF"></span>Eating <strong>10%</strong></li>
+                <li><span class="legend-dot" style="background:#FF6B6B"></span>Other <strong>10%</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 속마음 번역 -->
+          <div class="thoughts-card">
+            <div class="thoughts-header">
+              <span class="thoughts-icon">🐾</span>
+              <h3 class="thoughts-title">[ 다 아니까 ] <span id="catNameInTitle">냥이</span>의 속마음 번역</h3>
+            </div>
+            <ul class="thoughts-list" id="thoughtsList">
+              <li class="thought-item">
+                <span class="thought-time">오후 2시</span>
+                <span class="thought-text">3분 동안 '나 심심해'라고 울었어요 (소리 분석)</span>
+              </li>
+              <li class="thought-item">
+                <span class="thought-time">오후 5시</span>
+                <span class="thought-text">엄마 발소리를 기다리며 현관 앞에 앉아있었어요 (자연어 리포트)</span>
+              </li>
+            </ul>
+            <div id="thoughtsEmpty" class="thoughts-empty hidden">
+              <p>로그인 후 고양이 데이터가 연결되면 속마음이 여기에 표시됩니다 🐱</p>
+            </div>
+          </div>
+
+          <!-- 케어 추천 -->
+          <div class="care-card">
+            <div class="care-header">
+              <span class="care-icon">💝</span>
+              <h3 class="care-title">[ 다 닮으니까 ] 안심 케어 추천</h3>
+            </div>
+            <p class="care-desc" id="careRecommendation">
+              지금 근적 5분 거리 잔뮤 잠사님과 연결할까요?
+            </p>
+            <button class="btn btn-care" disabled>Care Middleman</button>
+          </div>
+
+          <!-- 7일 요약 리포트 -->
+          <div class="reports-section">
+            <div class="section-divider">
+              <span>🗓 7일 행동 요약 · Supabase</span>
+            </div>
+            <div class="toolbar">
+              <p class="status-msg" id="statusMessage" role="status"></p>
+              <button id="refreshBtn" class="btn btn-outline btn-sm" disabled>새로고침</button>
+            </div>
+            <div id="catReportGrid" class="cat-grid" aria-live="polite"></div>
+            <div id="emptyState" class="empty-state hidden">
+              <div class="empty-cat">🐱</div>
+              <h3>아직 냥이가 없어요</h3>
+              <p>로그인 후에도 카드가 없으면 Supabase에서 사용자 연결을 확인해 주세요.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 커뮤니티 탭 ── -->
+        <section class="tab-panel hidden" id="panelCommunity" data-panel="community">
+          <div class="panel-hero">
+            <span class="panel-hero-icon">🐾</span>
+            <h2 class="panel-hero-title">집사들의 수다방</h2>
+            <p class="panel-hero-desc">냥이 이야기를 함께 나눠요</p>
+          </div>
+
+          <div id="communityTopicFilters" class="topic-filters" role="tablist"></div>
+
+          <div class="toolbar">
+            <p class="status-msg" id="communityStatusMessage" role="status"></p>
+            <button id="refreshCommunityButton" class="btn btn-outline btn-sm" disabled>새로고침</button>
+          </div>
+
+          <div id="communityComposer" class="composer-card hidden-composer" hidden>
+            <h3 class="composer-title">✏️ 새 글 쓰기</h3>
+            <form id="communityPostForm" class="composer-form">
+              <label class="field">
+                <span class="field-label">제목</span>
+                <input id="communityPostTitle" name="title" type="text" required maxlength="200" placeholder="예: 새벽에 우다다가 잦아졌어요" />
+              </label>
+              <label class="field">
+                <span class="field-label">주제</span>
+                <select id="communityPostTopic" name="topic_id">
+                  <option value="">불러오는 중…</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">내용</span>
+                <textarea id="communityPostBody" name="body" required rows="4" placeholder="냥이 이야기를 나눠 보세요 🐾"></textarea>
+              </label>
+              <button type="submit" id="communityPostSubmitButton" class="btn btn-primary">게시하기 🐾</button>
+            </form>
+          </div>
+
+          <div id="communityPostList" class="post-list" aria-live="polite"></div>
+          <div id="communityEmptyState" class="empty-state hidden">
+            <div class="empty-cat">💬</div>
+            <h3>아직 글이 없어요</h3>
+            <p>첫 글을 작성해 보세요!</p>
+          </div>
+        </section>
+
+        <!-- ── 건강 탭 ── -->
+        <section class="tab-panel hidden" id="panelHealth" data-panel="health">
+          <div class="panel-hero panel-hero--health">
+            <span class="panel-hero-icon">🩺</span>
+            <h2 class="panel-hero-title">주간 건강 리포트</h2>
+            <p class="panel-hero-desc" id="healthReportRangeTitle">지난 7일 요약</p>
+          </div>
+
+          <div class="health-stats-row">
+            <div class="health-stat-card health-stat-card--yellow">
+              <p class="health-stat-label">행동 이벤트 (7일)</p>
+              <p class="health-stat-val" id="healthActivitySummary">—</p>
+            </div>
+            <div class="health-stat-card health-stat-card--mint">
+              <p class="health-stat-label">통증 분석</p>
+              <p class="health-stat-val" id="healthPainSummary">—</p>
+            </div>
+          </div>
+
+          <div class="health-ai-card">
+            <div class="health-ai-header">
+              <span class="health-ai-badge">AI 요약</span>
+              <h3 class="health-ai-title">건강 요약 &amp; AI 예측</h3>
+            </div>
+            <div id="healthAiSummaryText" class="health-ai-body">
+              로그인 후 고양이가 연결되면 Supabase 집계 데이터가 표시됩니다.
+            </div>
+          </div>
+
+          <!-- 귀여운 차트 플레이스홀더 -->
+          <div class="health-chart-card">
+            <p class="health-chart-label">활동 수준 (7일)</p>
+            <div class="health-bars" aria-hidden="true">
+              <div class="health-bar-wrap"><div class="health-bar" style="height:40%"></div><span>월</span></div>
+              <div class="health-bar-wrap"><div class="health-bar" style="height:65%"></div><span>화</span></div>
+              <div class="health-bar-wrap"><div class="health-bar" style="height:55%"></div><span>수</span></div>
+              <div class="health-bar-wrap"><div class="health-bar" style="height:80%"></div><span>목</span></div>
+              <div class="health-bar-wrap"><div class="health-bar" style="height:70%"></div><span>금</span></div>
+              <div class="health-bar-wrap"><div class="health-bar" style="height:50%"></div><span>토</span></div>
+              <div class="health-bar-wrap"><div class="health-bar" style="height:75%"></div><span>일</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── 계정 탭 ── -->
+        <section class="tab-panel hidden" id="panelAccount" data-panel="account">
+          <div class="panel-hero panel-hero--account">
+            <span class="panel-hero-icon">🐾</span>
+            <h2 class="panel-hero-title">내 계정</h2>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-avatar">
+              <img src="./wangnyang-logo.png" alt="" class="profile-logo" />
+            </div>
+            <div class="profile-info">
+              <p class="profile-name" id="accountProfileName">프로필 로딩 중…</p>
+              <p class="profile-sub" id="accountProfileSub">로그인 후 프로필을 불러옵니다.</p>
+            </div>
+          </div>
+
+          <ul class="settings-list">
+            <li><button class="settings-item" disabled><span>📱</span><span>기기 설정</span><span class="settings-badge">준비 중</span></button></li>
+            <li><button class="settings-item" disabled><span>🔔</span><span>알림 설정</span><span class="settings-badge">준비 중</span></button></li>
+          </ul>
+
+          <div class="subscribe-card">
+            <div class="subscribe-top">
+              <span class="subscribe-star">⭐</span>
+              <div>
+                <h3 class="subscribe-title">AI 리포트 무제한 구독</h3>
+                <p class="subscribe-desc">월 9,900원 · 냥이 속마음 무제한 번역 · 맞춤 케어 추천</p>
+              </div>
+            </div>
+            <button class="btn btn-primary subscribe-btn" disabled>구독하기</button>
+          </div>
+
+          <div class="session-card">
+            <p class="session-label">세션 정보</p>
+            <p id="accountSessionDetail" class="session-detail"></p>
+          </div>
+        </section>
+
+      </div><!-- content-wrap -->
+
+      <footer class="app-footer">
+        <img src="./wangnyang-logo.png" alt="왔냥" class="footer-logo" />
+        <div class="footer-mid">
+          <span class="footer-realtime">실시간: <span id="realtimeStatus">연결 대기</span></span>
+          <button id="showSplashAgainButton" class="footer-link">소개 화면</button>
+        </div>
+        <p class="footer-copy">© 2026 다보냥</p>
+      </footer>
+
+    </div><!-- appShell -->
+
+    <script>
+      (function initVisibility() {
+        try {
+          var done = localStorage.getItem('dabonyang2_onboarding');
+          var forceSplash = window.location.hash === '#splash';
+          if (done && !forceSplash) {
+            document.getElementById('splashScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+          }
+        } catch(e) {}
+      })();
+    </script>
+    <script type="module" src="./dashboard.js"></script>
+  </body>
+</html>
